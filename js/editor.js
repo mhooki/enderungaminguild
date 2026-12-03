@@ -181,6 +181,21 @@ Jeopardy.editor = (function () {
     });
 
     // C. Persistence & Portability
+    document.getElementById("btn-copy-sync-link").addEventListener("click", async () => {
+      const statusEl = document.getElementById("sync-status-msg");
+      const { url, strippedImages } = Jeopardy.storage.createShareableURL(Jeopardy.app.getState());
+
+      try {
+        await navigator.clipboard.writeText(url);
+        statusEl.textContent = strippedImages
+          ? "Link copied! (Note: Uploaded images are excluded from links—use Download Full Save File to transfer images.)"
+          : "Progress link copied! Open this URL on any device to resume your game.";
+      } catch (err) {
+        // Fallback if clipboard API is blocked on file://
+        window.prompt("Copy this cross-device progress link:", url);
+        statusEl.textContent = "Link ready to paste on another device.";
+      }
+    });
     document.getElementById("btn-export-config").addEventListener("click", () => {
       Jeopardy.storage.exportConfig(Jeopardy.app.getState());
     });
