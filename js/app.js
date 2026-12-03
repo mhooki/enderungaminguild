@@ -31,7 +31,7 @@ Jeopardy.app = (function () {
         accent: "#1a1aff",
         font: "Arial",
         gradient: "none",
-        logo: null,
+        logo: assets/logo.png,
         backgroundImage: null,
         backgroundOpacity: 100
       },
