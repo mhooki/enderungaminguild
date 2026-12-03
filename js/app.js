@@ -1,15 +1,8 @@
 window.Jeopardy = window.Jeopardy || {};
 
-/**
- * Application entry point and central state coordinator.
- */
 Jeopardy.app = (function () {
   let state = null;
 
-  /**
-   * Builds an offline fallback copy of data/default-config.json for file:// protocol usage.
-   * @returns {Object} Blank default configuration object.
-   */
   function getFallbackDefaultConfig() {
     const categories = Array.from({ length: 6 }, () => ({
       title: "",
@@ -39,10 +32,7 @@ Jeopardy.app = (function () {
     };
   }
 
-  /**
-   * Fetches data/default-config.json, falling back to embedded defaults on file:// restrictions.
-   * @returns {Promise<Object>} Default configuration object.
-   */
+
   async function fetchDefaultConfig() {
     try {
       const response = await fetch("data/default-config.json");
@@ -54,11 +44,7 @@ Jeopardy.app = (function () {
     }
   }
 
-  /**
-   * Normalizes a raw config object into full runtime state (adding scores and played flags).
-   * @param {Object} config - Raw configuration object.
-   * @returns {Object} Normalized runtime state.
-   */
+
   function normalizeState(config) {
     const players = Array.isArray(config.players) && config.players.length === 4
       ? [...config.players]
@@ -101,44 +87,30 @@ Jeopardy.app = (function () {
     };
   }
 
-  /**
-   * Returns the current live application state.
-   * @returns {Object} Current state object.
-   */
   function getState() {
     return state;
   }
 
-  /**
-   * Saves state to localStorage and re-renders theme and board.
-   */
+ 
   function commitChange() {
     Jeopardy.storage.save(state);
     Jeopardy.theme.apply(state);
     Jeopardy.board.render();
   }
 
-  /**
-   * Replaces current state with an imported configuration object and persists it.
-   * @param {Object} configObj - Imported JSON config.
-   */
+
   function loadConfigObject(configObj) {
     state = normalizeState(configObj);
     commitChange();
   }
 
-  /**
-   * Reloads the factory blank state from data/default-config.json.
-   */
+
   async function resetToDefault() {
     const defaults = await fetchDefaultConfig();
     state = normalizeState(defaults);
     commitChange();
   }
 
-  /**
-   * Initializes the application, binds top-bar controls, and renders the initial board.
-   */
   async function init() {
     const urlSave = Jeopardy.storage.loadFromURLHash();
     const saved = Jeopardy.storage.load();
