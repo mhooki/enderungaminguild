@@ -146,6 +146,7 @@ Jeopardy.app = (function () {
     if (urlSave) {
       state = normalizeState(urlSave);
       Jeopardy.storage.save(state);
+      // Clean the hash from the address bar after importing
       history.replaceState(null, "", window.location.pathname + window.location.search);
     } else if (saved) {
       state = normalizeState(saved);
@@ -154,6 +155,7 @@ Jeopardy.app = (function () {
       state = normalizeState(defaults);
     }
 
+    // Top bar Edit Mode toggle
     const editToggle = document.getElementById("edit-mode-toggle");
     editToggle.checked = state.editMode;
     document.body.classList.toggle("edit-mode", state.editMode);
@@ -164,6 +166,7 @@ Jeopardy.app = (function () {
       commitChange();
     });
 
+    // How to Play & Customization Guide modal
     const guideModal = document.getElementById("guide-modal");
     const btnHowToPlay = document.getElementById("btn-how-to-play");
     const btnCloseGuide = document.getElementById("btn-close-guide");
@@ -215,4 +218,32 @@ Jeopardy.app = (function () {
       tabCustom.addEventListener("click", () => setGuideTab("custom"));
     }
 
+    // New Game (resets played tiles and scores while keeping board content)
     document.getElementById("btn-new-game").addEventListener("click", () => {
+      if (!confirm("Start a new game? All tiles will be marked unplayed and scores reset to $0.")) return;
+      state.categories.forEach((cat) => {
+        cat.clues.forEach((clue) => {
+          clue.played = false;
+        });
+      });
+      state.scores = [0, 0, 0, 0];
+      commitChange();
+    });
+
+    Jeopardy.modal.init();
+    Jeopardy.editor.init();
+
+    Jeopardy.theme.apply(state);
+    Jeopardy.board.render();
+    Jeopardy.editor.syncUI();
+  }
+
+  document.addEventListener("DOMContentLoaded", init);
+
+  return {
+    getState,
+    commitChange,
+    loadConfigObject,
+    resetToDefault
+  };
+})();
