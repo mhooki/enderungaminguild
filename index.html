@@ -23,9 +23,6 @@
         <input type="checkbox" id="edit-mode-toggle" aria-label="Toggle Edit Mode" />
         <span>Edit Mode</span>
       </label>
-      <button type="button" id="btn-how-to-play" class="btn btn-secondary" aria-haspopup="dialog" aria-controls="guide-modal">
-        How to Play
-      </button>
       <button type="button" id="btn-new-game" class="btn btn-secondary" aria-label="Reset all tiles to unplayed">
         New Game
       </button>
@@ -125,27 +122,57 @@
     </div>
   </div>
 
-  <!-- How to Play & Customization Guide Modal -->
-  <div id="guide-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="guide-modal-title">
-    <div class="modal-card">
-      <header class="modal-header">
-        <h2 id="guide-modal-title" class="modal-meta">How to Play &amp; Customization Guide</h2>
-        <button type="button" id="btn-close-guide" class="btn-icon" aria-label="Close guide">&times;</button>
-      </header>
+  <!-- Customization Drawer -->
+  <aside id="customizer-drawer" class="drawer hidden" aria-label="Game Customization Panel">
+    <div class="drawer-header">
+      <h2>Game Customizer</h2>
+      <button type="button" id="btn-close-drawer" class="btn-icon" aria-label="Close customization panel">&times;</button>
+    </div>
 
-      <div class="modal-body">
-        <div class="guide-tabs" role="tablist" aria-label="Guide sections">
-          <button type="button" id="tab-play-guide" class="btn btn-gold" role="tab" aria-selected="true">
-            How to Play Jeopardy
-          </button>
-          <button type="button" id="tab-custom-guide" class="btn btn-secondary" role="tab" aria-selected="false">
-            Customization Tutorial
-          </button>
+    <div class="drawer-content">
+      <!-- Section A: Board Structure -->
+      <section class="drawer-section">
+        <h3>A. Board Structure &amp; Content</h3>
+        <p class="helper-text">Tip: Click any category header directly on the board to rename it. Toggle <strong>Edit Mode</strong> in the top bar to edit individual clue tiles.</p>
+
+        <div class="control-row">
+          <span>Categories (<span id="cat-count-display">6</span>/6)</span>
+          <div class="btn-group">
+            <button type="button" id="btn-remove-cat" class="btn btn-small" aria-label="Remove last category">- Cat</button>
+            <button type="button" id="btn-add-cat" class="btn btn-small" aria-label="Add category">+ Cat</button>
+          </div>
         </div>
 
-        <div id="panel-play-guide" class="guide-panel" role="tabpanel">
-          <ul class="guide-list">
-            <li><strong>Pick a Tile:</strong> In Play Mode (Edit Mode off), click any dollar tile on the board to open the clue.</li>
-            <li><strong>Answer &amp; Reveal:</strong> Let players respond, then click <strong>Reveal Answer</strong> (which marks the tile as played).</li>
-            <li><strong>Score Players:</strong> Award or deduct points inside the clue modal or use the <strong>-100 / +100</strong> quick buttons and editable names on the scoreboard.</li>
-            <li><strong>Reset for a New Round
+        <div class="control-row">
+          <span>Clues per Category (<span id="clue-count-display">5</span>/5)</span>
+          <div class="btn-group">
+            <button type="button" id="btn-remove-clue" class="btn btn-small" aria-label="Remove bottom clue row">- Row</button>
+            <button type="button" id="btn-add-clue" class="btn btn-small" aria-label="Add clue row">+ Row</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section B: Global Appearance -->
+      <section class="drawer-section">
+        <h3>B. Global Appearance</h3>
+
+        <div class="form-group">
+          <label for="input-game-title">Game Title</label>
+          <input type="text" id="input-game-title" placeholder="My Jeopardy Game" />
+        </div>
+
+        <div class="form-group">
+          <label for="select-font">Font Family</label>
+          <select id="select-font">
+            <option value="Arial">Arial</option>
+            <option value="Georgia">Georgia</option>
+            <option value="Verdana">Verdana</option>
+            <option value="Courier New">Courier New</option>
+            <option value="Trebuchet MS">Trebuchet MS</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="select-gradient">Gradient Preset</label>
+          <select id="select-gradient">
+            <option value="none">None (Solid / Image)</option>
