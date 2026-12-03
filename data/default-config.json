@@ -2,8 +2,8 @@
   "title": "My Jeopardy Game",
   "players": ["Player 1", "Player 2", "Player 3", "Player 4"],
   "theme": {
-    "background": "#000033",
-    "accent": "#1a1aff",
+    "background": "#0a0a0a",
+    "accent": "#b91c1c",
     "font": "Arial",
     "gradient": "none",
     "logo": null,
