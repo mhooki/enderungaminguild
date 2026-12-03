@@ -1,20 +1,34 @@
+/* In css/style.css */
 :root {
-  --bg-color: #000033;
-  --accent-color: #1a1aff;
-  --tile-bg: #060ce9;
+  --bg-color: #0a0a0a;
+  --accent-color: #b91c1c;
+  --tile-bg: #991b1b;
   --gold: #ffcc00;
   --text-light: #ffffff;
-  --text-muted: #cbd5e1;
+  --text-muted: #e5e5e5;
   --font-family: Arial, sans-serif;
   --bg-gradient: none;
   --bg-image: none;
   --bg-opacity: 1;
 }
 
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
+.logo-slot {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.3rem 0.65rem;
+  border: 1px dashed var(--gold);
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.65);
+  color: var(--gold);
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.logo-slot:hover {
+  border-style: solid;
+  background: rgba(185, 28, 28, 0.25);
 }
 
 html,
