@@ -4,7 +4,8 @@ A zero-dependency, offline-first Jeopardy game builder and player built with van
 
 ## Screenshot
 
-![Custom Jeopardy Board Placeholder](https://via.placeholder.com/1200x675/000033/ffcc00?text=Custom+Jeopardy+Board+Screenshot)
+![Custom Jeopardy Board Placeholder](<img width="1361" height="596" alt="image" src="https://github.com/user-attachments/assets/8874460c-4813-4f6f-a170-de0a8a074157" />
+)
 
 ## How to Use
 
