@@ -268,4 +268,16 @@ textarea:focus-visible {
   .players-grid {
     grid-template-columns: repeat(2, 1fr);
   }
+  .site-watermark {
+  position: fixed;
+  right: 14px;
+  bottom: 10px;
+  z-index: 5;
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  color: rgba(255, 255, 255, 0.08);
+  opacity: 0.25;
+  pointer-events: none;
+  user-select: none;
+  }
 }
