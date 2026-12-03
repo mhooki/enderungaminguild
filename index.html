@@ -47,7 +47,7 @@
   <div id="clue-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-category-label">
     <div class="modal-card">
       <header class="modal-header">
-        <span id="modal-category-label" class="modal-meta">Category - \$200</span>
+        <span id="modal-category-label" class="modal-meta">Category - $200</span>
         <button type="button" id="btn-close-modal" class="btn-icon" aria-label="Close modal">&times;</button>
       </header>
 
@@ -76,7 +76,7 @@
       <!-- Edit View -->
       <form id="modal-edit-form" class="modal-body hidden">
         <div class="form-group">
-          <label for="edit-tile-value">Point Value (\$)</label>
+          <label for="edit-tile-value">Point Value ($)</label>
           <input type="number" id="edit-tile-value" step="100" min="0" required />
         </div>
 
@@ -148,4 +148,144 @@
             <li><strong>Pick a Tile:</strong> In Play Mode (Edit Mode off), click any dollar tile on the board to open the clue.</li>
             <li><strong>Answer &amp; Reveal:</strong> Let players respond, then click <strong>Reveal Answer</strong> (which marks the tile as played).</li>
             <li><strong>Score Players:</strong> Award or deduct points inside the clue modal or use the <strong>-100 / +100</strong> quick buttons and editable names on the scoreboard.</li>
-            <li><strong>Reset for a New Round
+            <li><strong>Reset for a New Round:</strong> Click <strong>New Game</strong> in the top bar to mark all tiles unplayed and reset scores to $0 without losing your board content.</li>
+          </ul>
+        </div>
+
+        <div id="panel-custom-guide" class="guide-panel hidden" role="tabpanel">
+          <ul class="guide-list">
+            <li><strong>Rename Categories:</strong> Click any category header directly on the board, type a topic name, and press <strong>Enter</strong> (or click outside) to save.</li>
+            <li><strong>Edit Clues &amp; Tiles:</strong> Toggle <strong>Edit Mode</strong> in the header, then click any tile to set its point value, custom topic label, clue text, answer, clue image, or tile background color/image.</li>
+            <li><strong>Board Size &amp; Theme:</strong> Open <strong>Customize</strong> to adjust category columns (1–6) and clue rows (1–5), change the title, font, gradient, colors, background image/opacity, or header logo.</li>
+            <li><strong>Save &amp; Sync:</strong> Changes auto-save to <code>localStorage</code>; use <strong>Copy Cross-Device Progress Link</strong> or <strong>Download / Load Save File (.json)</strong> in Section C to back up or transfer your game.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Customization Drawer -->
+  <aside id="customizer-drawer" class="drawer hidden" aria-label="Game Customization Panel">
+    <div class="drawer-header">
+      <h2>Game Customizer</h2>
+      <button type="button" id="btn-close-drawer" class="btn-icon" aria-label="Close customization panel">&times;</button>
+    </div>
+
+    <div class="drawer-content">
+      <!-- Section A: Board Structure -->
+      <section class="drawer-section">
+        <h3>A. Board Structure &amp; Content</h3>
+        <p class="helper-text">Tip: Click any category header directly on the board to rename it. Toggle <strong>Edit Mode</strong> in the top bar to edit individual clue tiles.</p>
+
+        <div class="control-row">
+          <span>Categories (<span id="cat-count-display">6</span>/6)</span>
+          <div class="btn-group">
+            <button type="button" id="btn-remove-cat" class="btn btn-small" aria-label="Remove last category">- Cat</button>
+            <button type="button" id="btn-add-cat" class="btn btn-small" aria-label="Add category">+ Cat</button>
+          </div>
+        </div>
+
+        <div class="control-row">
+          <span>Clues per Category (<span id="clue-count-display">5</span>/5)</span>
+          <div class="btn-group">
+            <button type="button" id="btn-remove-clue" class="btn btn-small" aria-label="Remove bottom clue row">- Row</button>
+            <button type="button" id="btn-add-clue" class="btn btn-small" aria-label="Add clue row">+ Row</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section B: Global Appearance -->
+      <section class="drawer-section">
+        <h3>B. Global Appearance</h3>
+
+        <div class="form-group">
+          <label for="input-game-title">Game Title</label>
+          <input type="text" id="input-game-title" placeholder="My Jeopardy Game" />
+        </div>
+
+        <div class="form-group">
+          <label for="select-font">Font Family</label>
+          <select id="select-font">
+            <option value="Arial">Arial</option>
+            <option value="Georgia">Georgia</option>
+            <option value="Verdana">Verdana</option>
+            <option value="Courier New">Courier New</option>
+            <option value="Trebuchet MS">Trebuchet MS</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="select-gradient">Gradient Preset</label>
+          <select id="select-gradient">
+            <option value="none">None (Solid / Image)</option>
+            <option value="classic-blue">Classic Blue</option>
+            <option value="dark-mode">Dark Mode</option>
+            <option value="sunset">Sunset</option>
+            <option value="forest">Forest</option>
+          </select>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="input-bg-color">Background Color</label>
+            <input type="color" id="input-bg-color" value="#0a0a0a" />
+          </div>
+          <div class="form-group">
+            <label for="input-accent-color">Accent Color</label>
+            <input type="color" id="input-accent-color" value="#b91c1c" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="input-bg-image">Background Image</label>
+          <input type="file" id="input-bg-image" accept="image/*" />
+          <button type="button" id="btn-clear-bg-image" class="btn btn-small btn-danger hidden">Remove Background Image</button>
+        </div>
+
+        <div class="form-group">
+          <label for="input-bg-opacity">Background Layer Opacity: <span id="bg-opacity-val">100</span>%</label>
+          <input type="range" id="input-bg-opacity" min="0" max="100" value="100" />
+        </div>
+
+        <div class="form-group">
+          <label for="input-logo-image">Header Logo Image</label>
+          <input type="file" id="input-logo-image" accept="image/*" />
+          <button type="button" id="btn-clear-logo-image" class="btn btn-small btn-danger hidden">Remove Logo</button>
+        </div>
+      </section>
+
+      <!-- Section C: Persistence & Portability -->
+      <section class="drawer-section">
+        <h3>C. Persistence &amp; Cross-Device Sync</h3>
+        <p class="helper-text">
+          Save your full board and live scores to continue on another device.
+        </p>
+        <div class="drawer-actions-stack">
+          <button type="button" id="btn-copy-sync-link" class="btn btn-gold">
+            Copy Cross-Device Progress Link
+          </button>
+          <button type="button" id="btn-export-config" class="btn btn-primary">
+            Download Full Save File (.json)
+          </button>
+          <label class="btn btn-secondary file-btn-label" tabindex="0">
+            Load Save File (.json)
+            <input type="file" id="input-import-config" accept=".json,application/json" class="sr-only" />
+          </label>
+          <button type="button" id="btn-reset-empty" class="btn btn-danger">
+            Reset to Empty
+          </button>
+        </div>
+        <p id="sync-status-msg" class="helper-text" aria-live="polite"></p>
+      </section>
+    </div>
+  </aside>
+
+  <script src="js/storage.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/board.js"></script>
+  <script src="js/modal.js"></script>
+  <script src="js/editor.js"></script>
+  <script src="js/app.js"></script>
+  <div id="site-watermark" class="site-watermark" aria-hidden="true">lin was here</div>
+</body>
+</html>
