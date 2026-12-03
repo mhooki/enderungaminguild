@@ -214,15 +214,28 @@
 
       <!-- Section C: Persistence & Portability -->
       <section class="drawer-section">
-        <h3>C. Persistence &amp; Portability</h3>
+       <!-- Section C: Persistence & Portability -->
+      <section class="drawer-section">
+        <h3>C. Persistence &amp; Cross-Device Sync</h3>
+        <p class="helper-text">
+          Save your full board and live scores to continue on another device.
+        </p>
         <div class="drawer-actions-stack">
-          <button type="button" id="btn-export-config" class="btn btn-primary">Export Config (JSON)</button>
+          <button type="button" id="btn-copy-sync-link" class="btn btn-gold">
+            Copy Cross-Device Progress Link
+          </button>
+          <button type="button" id="btn-export-config" class="btn btn-primary">
+            Download Full Save File (.json)
+          </button>
           <label class="btn btn-secondary file-btn-label" tabindex="0">
-            Import Config (JSON)
+            Load Save File (.json)
             <input type="file" id="input-import-config" accept=".json,application/json" class="sr-only" />
           </label>
-          <button type="button" id="btn-reset-empty" class="btn btn-danger">Reset to Empty</button>
+          <button type="button" id="btn-reset-empty" class="btn btn-danger">
+            Reset to Empty
+          </button>
         </div>
+        <p id="sync-status-msg" class="helper-text" aria-live="polite"></p>
       </section>
     </div>
   </aside>
