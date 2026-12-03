@@ -272,6 +272,8 @@ textarea:focus-visible {
   position: fixed;
   right: 14px;
   bottom: 10px;
+  left: auto;
+  text-align: right;
   z-index: 5;
   font-size: 0.75rem;
   letter-spacing: 0.06em;
