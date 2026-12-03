@@ -140,8 +140,15 @@ Jeopardy.app = (function () {
    * Initializes the application, binds top-bar controls, and renders the initial board.
    */
   async function init() {
+    const urlSave = Jeopardy.storage.loadFromURLHash();
     const saved = Jeopardy.storage.load();
-    if (saved) {
+
+    if (urlSave) {
+      state = normalizeState(urlSave);
+      Jeopardy.storage.save(state);
+      // Clean the hash from the address bar after importing
+      history.replaceState(null, "", window.location.pathname + window.location.search);
+    } else if (saved) {
       state = normalizeState(saved);
     } else {
       const defaults = await fetchDefaultConfig();
