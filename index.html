@@ -44,7 +44,7 @@
   <div id="clue-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-category-label">
     <div class="modal-card">
       <header class="modal-header">
-        <span id="modal-category-label" class="modal-meta">Category - \$200</span>
+        <span id="modal-category-label" class="modal-meta">Category - $200</span>
         <button type="button" id="btn-close-modal" class="btn-icon" aria-label="Close modal">&times;</button>
       </header>
 
@@ -73,7 +73,7 @@
       <!-- Edit View -->
       <form id="modal-edit-form" class="modal-body hidden">
         <div class="form-group">
-          <label for="edit-tile-value">Point Value (\$)</label>
+          <label for="edit-tile-value">Point Value ($)</label>
           <input type="number" id="edit-tile-value" step="100" min="0" required />
         </div>
 
@@ -176,3 +176,74 @@
           <label for="select-gradient">Gradient Preset</label>
           <select id="select-gradient">
             <option value="none">None (Solid / Image)</option>
+            <option value="classic-blue">Classic Blue</option>
+            <option value="dark-mode">Dark Mode</option>
+            <option value="sunset">Sunset</option>
+            <option value="forest">Forest</option>
+          </select>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="input-bg-color">Background Color</label>
+            <input type="color" id="input-bg-color" value="#0a0a0a" />
+          </div>
+          <div class="form-group">
+            <label for="input-accent-color">Accent Color</label>
+            <input type="color" id="input-accent-color" value="#b91c1c" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="input-bg-image">Background Image</label>
+          <input type="file" id="input-bg-image" accept="image/*" />
+          <button type="button" id="btn-clear-bg-image" class="btn btn-small btn-danger hidden">Remove Background Image</button>
+        </div>
+
+        <div class="form-group">
+          <label for="input-bg-opacity">Background Layer Opacity: <span id="bg-opacity-val">100</span>%</label>
+          <input type="range" id="input-bg-opacity" min="0" max="100" value="100" />
+        </div>
+
+        <div class="form-group">
+          <label for="input-logo-image">Header Logo Image</label>
+          <input type="file" id="input-logo-image" accept="image/*" />
+          <button type="button" id="btn-clear-logo-image" class="btn btn-small btn-danger hidden">Remove Logo</button>
+        </div>
+      </section>
+
+      <!-- Section C: Persistence & Portability -->
+      <section class="drawer-section">
+        <h3>C. Persistence &amp; Cross-Device Sync</h3>
+        <p class="helper-text">
+          Save your full board and live scores to continue on another device.
+        </p>
+        <div class="drawer-actions-stack">
+          <button type="button" id="btn-copy-sync-link" class="btn btn-gold">
+            Copy Cross-Device Progress Link
+          </button>
+          <button type="button" id="btn-export-config" class="btn btn-primary">
+            Download Full Save File (.json)
+          </button>
+          <label class="btn btn-secondary file-btn-label" tabindex="0">
+            Load Save File (.json)
+            <input type="file" id="input-import-config" accept=".json,application/json" class="sr-only" />
+          </label>
+          <button type="button" id="btn-reset-empty" class="btn btn-danger">
+            Reset to Empty
+          </button>
+        </div>
+        <p id="sync-status-msg" class="helper-text" aria-live="polite"></p>
+      </section>
+    </div>
+  </aside>
+
+  <script src="js/storage.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/board.js"></script>
+  <script src="js/modal.js"></script>
+  <script src="js/editor.js"></script>
+  <script src="js/app.js"></script>
+  <div id="site-watermark" class="site-watermark" aria-hidden="true">lin was here</div>
+</body>
+</html>
