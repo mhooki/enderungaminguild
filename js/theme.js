@@ -20,8 +20,8 @@ Jeopardy.theme = (function () {
     const root = document.documentElement;
     const theme = state.theme;
 
-    root.style.setProperty("--bg-color", theme.background || "#000033");
-    root.style.setProperty("--accent-color", theme.accent || "#1a1aff");
+    root.style.setProperty("--bg-color", theme.background || "#0a0a0a");
+    root.style.setProperty("--accent-color", theme.accent || "#b91c1c");
     root.style.setProperty("--font-family", `"${theme.font || "Arial"}", sans-serif`);
 
     const gradientCss = GRADIENT_PRESETS[theme.gradient] || "none";
