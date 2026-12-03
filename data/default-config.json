@@ -1,0 +1,75 @@
+{
+  "title": "My Jeopardy Game",
+  "players": ["Player 1", "Player 2", "Player 3", "Player 4"],
+  "theme": {
+    "background": "#000033",
+    "accent": "#1a1aff",
+    "font": "Arial",
+    "gradient": "none",
+    "logo": null,
+    "backgroundImage": null,
+    "backgroundOpacity": 100
+  },
+  "categories": [
+    {
+      "title": "",
+      "clues": [
+        { "question": "", "answer": "", "value": 200, "image": null, "tileBg": null, "tileBgColor": null },
+        { "question": "", "answer": "", "value": 400, "image": null, "tileBg": null, "tileBgColor": null },
+        { "question": "", "answer": "", "value": 600, "image": null, "tileBg": null, "tileBgColor": null },
+        { "question": "", "answer": "", "value": 800, "image": null, "tileBg": null, "tileBgColor": null },
+        { "question": "", "answer": "", "value": 1000, "image": null, "tileBg": null, "tileBgColor": null }
+      ]
+    },
+    {
+      "title": "",
+      "clues": [
+        { "question": "", "answer": "", "value": 200, "image": null, "tileBg": null, "tileBgColor": null },
+        { "question": "", "answer": "", "value": 400, "image": null, "tileBg": null, "tileBgColor": null },
+        { "question": "", "answer": "", "value": 600, "image": null, "tileBg": null, "tileBgColor": null },
+        { "question": "", "answer": "", "value": 800, "image": null, "tileBg": null, "tileBgColor": null },
+        { "question": "", "answer": "", "value": 1000, "image": null, "tileBg": null, "tileBgColor": null }
+      ]
+    },
+    {
+      "title": "",
+      "clues": [
+        { "question": "", "answer": "", "value": 200, "image": null, "tileBg": null, "tileBgColor": null },
+        { "question": "", "answer": "", "value": 400, "image": null, "tileBg": null, "tileBgColor": null },
+        { "question": "", "answer": "", "value": 600, "image": null, "tileBg": null, "tileBgColor": null },
+        { "question": "", "answer": "", "value": 800, "image": null, "tileBg": null, "tileBgColor": null },
+        { "question": "", "answer": "", "value": 1000, "image": null, "tileBg": null, "tileBgColor": null }
+      ]
+    },
+    {
+      "title": "",
+      "clues": [
+        { "question": "", "answer": "", "value": 200, "image": null, "tileBg": null, "tileBgColor": null },
+        { "question": "", "answer": "", "value": 400, "image": null, "tileBg": null, "tileBgColor": null },
+        { "question": "", "answer": "", "value": 600, "image": null, "tileBg": null, "tileBgColor": null },
+        { "question": "", "answer": "", "value": 800, "image": null, "tileBg": null, "tileBgColor": null },
+        { "question": "", "answer": "", "value": 1000, "image": null, "tileBg": null, "tileBgColor": null }
+      ]
+    },
+    {
+      "title": "",
+      "clues": [
+        { "question": "", "answer": "", "value": 200, "image": null, "tileBg": null, "tileBgColor": null },
+        { "question": "", "answer": "", "value": 400, "image": null, "tileBg": null, "tileBgColor": null },
+        { "question": "", "answer": "", "value": 600, "image": null, "tileBg": null, "tileBgColor": null },
+        { "question": "", "answer": "", "value": 800, "image": null, "tileBg": null, "tileBgColor": null },
+        { "question": "", "answer": "", "value": 1000, "image": null, "tileBg": null, "tileBgColor": null }
+      ]
+    },
+    {
+      "title": "",
+      "clues": [
+        { "question": "", "answer": "", "value": 200, "image": null, "tileBg": null, "tileBgColor": null },
+        { "question": "", "answer": "", "value": 400, "image": null, "tileBg": null, "tileBgColor": null },
+        { "question": "", "answer": "", "value": 600, "image": null, "tileBg": null, "tileBgColor": null },
+        { "question": "", "answer": "", "value": 800, "image": null, "tileBg": null, "tileBgColor": null },
+        { "question": "", "answer": "", "value": 1000, "image": null, "tileBg": null, "tileBgColor": null }
+      ]
+    }
+  ]
+}
