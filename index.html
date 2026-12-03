@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Custom Jeopardy</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/board.css" />
+  <link rel="stylesheet" href="css/modal.css" />
+  <link rel="stylesheet" href="css/panel.css" />
+</head>
+<body>
+  <div id="bg-layer" aria-hidden="true"></div>
+
+  <header class="app-header">
+    <div class="header-brand">
+      <img id="game-logo" class="game-logo hidden" alt="Game logo" />
+      <h1 id="game-title">My Jeopardy Game</h1>
+    </div>
+
+    <div class="header-controls" role="toolbar" aria-label="Game controls">
+      <label class="mode-toggle" title="Toggle between Play Mode and Edit Mode">
+        <input type="checkbox" id="edit-mode-toggle" aria-label="Toggle Edit Mode" />
+        <span>Edit Mode</span>
+      </label>
+      <button type="button" id="btn-new-game" class="btn btn-secondary" aria-label="Reset all tiles to unplayed">
+        New Game
+      </button>
+      <button type="button" id="btn-toggle-drawer" class="btn btn-primary" aria-expanded="false" aria-controls="customizer-drawer">
+        Customize
+      </button>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section id="board-container" class="board-container" aria-label="Jeopardy Game Board"></section>
+
+    <section class="scoreboard" aria-label="Player Scores">
+      <div id="players-container" class="players-grid"></div>
+    </section>
+  </main>
+
+  <!-- Clue & Tile Editor Modal -->
+  <div id="clue-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-category-label">
+    <div class="modal-card">
+      <header class="modal-header">
+        <span id="modal-category-label" class="modal-meta">Category - $200</span>
+        <button type="button" id="btn-close-modal" class="btn-icon" aria-label="Close modal">&times;</button>
+      </header>
+
+      <!-- Play View -->
+      <div id="modal-play-view" class="modal-body">
+        <div id="modal-clue-media" class="modal-media hidden">
+          <img id="modal-clue-image" alt="Clue visual" />
+        </div>
+        <p id="modal-clue-text" class="modal-clue-text"></p>
+
+        <div id="modal-answer-box" class="modal-answer-box hidden" aria-live="polite">
+          <span class="answer-label">Answer:</span>
+          <p id="modal-answer-text" class="modal-answer-text"></p>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" id="btn-reveal-answer" class="btn btn-gold">Reveal Answer</button>
+        </div>
+
+        <div class="modal-scoring" aria-label="Award or deduct points">
+          <span class="scoring-heading">Adjust Player Scores:</span>
+          <div id="modal-score-buttons" class="modal-score-grid"></div>
+        </div>
+      </div>
+
+      <!-- Edit View -->
+      <form id="modal-edit-form" class="modal-body hidden">
+        <div class="form-group">
+          <label for="edit-tile-value">Point Value ($)</label>
+          <input type="number" id="edit-tile-value" step="100" min="0" required />
+        </div>
+
+        <div class="form-group">
+          <label for="edit-tile-topic">Custom Tile Topic Label (Optional override)</label>
+          <input type="text" id="edit-tile-topic" placeholder="Defaults to column category title" />
+        </div>
+
+        <div class="form-group">
+          <label for="edit-tile-question">Clue / Question</label>
+          <textarea id="edit-tile-question" rows="3" placeholder="Enter the clue shown to players..."></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="edit-tile-answer">Correct Answer</label>
+          <textarea id="edit-tile-answer" rows="2" placeholder="Enter the correct response..."></textarea>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="edit-tile-image">Clue Image (Shown in Modal)</label>
+            <input type="file" id="edit-tile-image" accept="image/*" />
+            <button type="button" id="btn-clear-tile-image" class="btn btn-small btn-danger hidden">Remove Clue Image</button>
+          </div>
+
+          <div class="form-group">
+            <label for="edit-tile-bg-color">Tile Background Color</label>
+            <div class="color-input-row">
+              <input type="color" id="edit-tile-bg-color" value="#060ce9" />
+              <button type="button" id="btn-clear-tile-bg-color" class="btn btn-small">Default</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="edit-tile-bg-image">Tile Background Image (Shown on Board)</label>
+          <input type="file" id="edit-tile-bg-image" accept="image/*" />
+          <button type="button" id="btn-clear-tile-bg-image" class="btn btn-small btn-danger hidden">Remove Tile Bg Image</button>
+        </div>
+
+        <div class="modal-actions">
+          <button type="submit" class="btn btn-primary">Save Tile</button>
+          <button type="button" id="btn-cancel-tile-edit" class="btn btn-secondary">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Customization Drawer -->
+  <aside id="customizer-drawer" class="drawer hidden" aria-label="Game Customization Panel">
+    <div class="drawer-header">
+      <h2>Game Customizer</h2>
+      <button type="button" id="btn-close-drawer" class="btn-icon" aria-label="Close customization panel">&times;</button>
+    </div>
+
+    <div class="drawer-content">
+      <!-- Section A: Board Structure -->
+      <section class="drawer-section">
+        <h3>A. Board Structure &amp; Content</h3>
+        <p class="helper-text">Tip: Click any category header directly on the board to rename it. Toggle <strong>Edit Mode</strong> in the top bar to edit individual clue tiles.</p>
+
+        <div class="control-row">
+          <span>Categories (<span id="cat-count-display">6</span>/6)</span>
+          <div class="btn-group">
+            <button type="button" id="btn-remove-cat" class="btn btn-small" aria-label="Remove last category">- Cat</button>
+            <button type="button" id="btn-add-cat" class="btn btn-small" aria-label="Add category">+ Cat</button>
+          </div>
+        </div>
+
+        <div class="control-row">
+          <span>Clues per Category (<span id="clue-count-display">5</span>/5)</span>
+          <div class="btn-group">
+            <button type="button" id="btn-remove-clue" class="btn btn-small" aria-label="Remove bottom clue row">- Row</button>
+            <button type="button" id="btn-add-clue" class="btn btn-small" aria-label="Add clue row">+ Row</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section B: Global Appearance -->
+      <section class="drawer-section">
+        <h3>B. Global Appearance</h3>
+
+        <div class="form-group">
+          <label for="input-game-title">Game Title</label>
+          <input type="text" id="input-game-title" placeholder="My Jeopardy Game" />
+        </div>
+
+        <div class="form-group">
+          <label for="select-font">Font Family</label>
+          <select id="select-font">
+            <option value="Arial">Arial</option>
+            <option value="Georgia">Georgia</option>
+            <option value="Verdana">Verdana</option>
+            <option value="Courier New">Courier New</option>
+            <option value="Trebuchet MS">Trebuchet MS</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="select-gradient">Gradient Preset</label>
+          <select id="select-gradient">
+            <option value="none">None (Solid / Image)</option>
+            <option value="classic-blue">Classic Blue</option>
+            <option value="dark-mode">Dark Mode</option>
+            <option value="sunset">Sunset</option>
+            <option value="forest">Forest</option>
+          </select>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="input-bg-color">Background Color</label>
+            <input type="color" id="input-bg-color" value="#000033" />
+          </div>
+          <div class="form-group">
+            <label for="input-accent-color">Accent Color</label>
+            <input type="color" id="input-accent-color" value="#1a1aff" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="input-bg-image">Background Image</label>
+          <input type="file" id="input-bg-image" accept="image/*" />
+          <button type="button" id="btn-clear-bg-image" class="btn btn-small btn-danger hidden">Remove Background Image</button>
+        </div>
+
+        <div class="form-group">
+          <label for="input-bg-opacity">Background Layer Opacity: <span id="bg-opacity-val">100</span>%</label>
+          <input type="range" id="input-bg-opacity" min="0" max="100" value="100" />
+        </div>
+
+        <div class="form-group">
+          <label for="input-logo-image">Header Logo Image</label>
+          <input type="file" id="input-logo-image" accept="image/*" />
+          <button type="button" id="btn-clear-logo-image" class="btn btn-small btn-danger hidden">Remove Logo</button>
+        </div>
+      </section>
+
+      <!-- Section C: Persistence & Portability -->
+      <section class="drawer-section">
+        <h3>C. Persistence &amp; Portability</h3>
+        <div class="drawer-actions-stack">
+          <button type="button" id="btn-export-config" class="btn btn-primary">Export Config (JSON)</button>
+          <label class="btn btn-secondary file-btn-label" tabindex="0">
+            Import Config (JSON)
+            <input type="file" id="input-import-config" accept=".json,application/json" class="sr-only" />
+          </label>
+          <button type="button" id="btn-reset-empty" class="btn btn-danger">Reset to Empty</button>
+        </div>
+      </section>
+    </div>
+  </aside>
+
+  <script src="js/storage.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/board.js"></script>
+  <script src="js/modal.js"></script>
+  <script src="js/editor.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
