@@ -6,7 +6,7 @@
     "accent": "#b91c1c",
     "font": "Arial",
     "gradient": "none",
-    "logo": null,
+    "logo": "assets/logo.png",
     "backgroundImage": null,
     "backgroundOpacity": 100
   },
