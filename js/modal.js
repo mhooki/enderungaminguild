@@ -1,256 +1,186 @@
-window.Jeopardy = window.Jeopardy || {};
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(0, 0, 0, 0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
 
-/**
- * Controls the Clue Modal for both Gameplay (reveal answer, adjust scores) and Tile Editing.
- */
-Jeopardy.modal = (function () {
-  let activeCatIdx = null;
-  let activeClueIdx = null;
-  let pendingClueImage = null;
-  let pendingTileBgImage = null;
-  let pendingTileBgColor = null;
+.modal-card {
+  width: 100%;
+  max-width: 760px;
+  max-height: 92vh;
+  overflow-y: auto;
+  background: #0a0a0a;
+  border: 3px solid var(--accent-color, #b91c1c);
+  border-radius: 12px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.9);
+  display: flex;
+  flex-direction: column;
+}
 
-  /**
-   * Opens the modal for a specific category and clue index.
-   * @param {number} catIdx - Category index.
-   * @param {number} clueIdx - Clue index.
-   */
-  function open(catIdx, clueIdx) {
-    const state = Jeopardy.app.getState();
-    const category = state.categories[catIdx];
-    const clue = category.clues[clueIdx];
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.85rem 1.25rem;
+  background: rgba(185, 28, 28, 0.18);
+  border-bottom: 2px solid var(--accent-color, #b91c1c);
+}
 
-    if (!state.editMode && clue.played) {
-      return;
-    }
+.modal-meta {
+  margin: 0;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--gold, #ffcc00);
+  font-size: 1.05rem;
+}
 
-    activeCatIdx = catIdx;
-    activeClueIdx = clueIdx;
+.modal-body {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
 
-    const modal = document.getElementById("clue-modal");
-    const metaLabel = document.getElementById("modal-category-label");
-    const topicName = clue.topic || category.title || `Category ${catIdx + 1}`;
-    metaLabel.textContent = `${topicName} — $${clue.value}`;
+.modal-media {
+  display: flex;
+  justify-content: center;
+}
 
-    if (state.editMode) {
-      showEditView(clue);
-    } else {
-      showPlayView(clue);
-    }
+.modal-media img {
+  max-width: 100%;
+  max-height: 280px;
+  border-radius: 8px;
+  border: 2px solid var(--gold, #ffcc00);
+  object-fit: contain;
+}
 
-    modal.classList.remove("hidden");
-    document.getElementById("btn-close-modal").focus();
-  }
+.modal-clue-text {
+  margin: 0;
+  font-size: clamp(1.25rem, 2.3vw, 1.85rem);
+  line-height: 1.45;
+  text-align: center;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #ffffff;
+  padding: 1rem 0.5rem;
+}
 
-  /**
-   * Closes the clue modal and resets active indices.
-   */
-  function close() {
-    document.getElementById("clue-modal").classList.add("hidden");
-    activeCatIdx = null;
-    activeClueIdx = null;
-  }
+.modal-answer-box {
+  background: rgba(255, 204, 0, 0.12);
+  border: 2px solid var(--gold, #ffcc00);
+  border-radius: 8px;
+  padding: 1rem;
+  text-align: center;
+}
 
-  /**
-   * Populates and displays the Gameplay view inside the modal.
-   * @param {Object} clue - Clue data object.
-   */
-  function showPlayView(clue) {
-    const playView = document.getElementById("modal-play-view");
-    const editForm = document.getElementById("modal-edit-form");
-    playView.classList.remove("hidden");
-    editForm.classList.add("hidden");
+.answer-label {
+  display: block;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--gold, #ffcc00);
+  margin-bottom: 0.35rem;
+  font-weight: 800;
+}
 
-    const mediaBox = document.getElementById("modal-clue-media");
-    const mediaImg = document.getElementById("modal-clue-image");
-    if (clue.image) {
-      mediaImg.src = clue.image;
-      mediaBox.classList.remove("hidden");
-    } else {
-      mediaImg.removeAttribute("src");
-      mediaBox.classList.add("hidden");
-    }
+.modal-answer-text {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: #ffffff;
+}
 
-    const clueTextEl = document.getElementById("modal-clue-text");
-    clueTextEl.textContent = clue.question || "(No clue text entered yet — enable Edit Mode to add one)";
+.modal-actions {
+  display: flex;
+  justify-content: center;
+  gap: 0.75rem;
+}
 
-    const answerBox = document.getElementById("modal-answer-box");
-    const answerText = document.getElementById("modal-answer-text");
-    answerText.textContent = clue.answer || "(No answer entered)";
-    answerBox.classList.add("hidden");
+.modal-scoring {
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  padding-top: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
 
-    const revealBtn = document.getElementById("btn-reveal-answer");
-    revealBtn.disabled = false;
-    revealBtn.textContent = "Reveal Answer";
+.scoring-heading {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  color: var(--text-muted, #f5f5f5);
+  text-align: center;
+  font-weight: 700;
+}
 
-    renderScoreButtons(clue.value);
-  }
+.modal-score-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 0.6rem;
+}
 
-  /**
-   * Renders player +/- score adjustment buttons inside the modal.
-   * @param {number} value - Dollar value of the current clue.
-   */
-  function renderScoreButtons(value) {
-    const state = Jeopardy.app.getState();
-    const grid = document.getElementById("modal-score-buttons");
-    grid.innerHTML = "";
+.modal-player-score-item {
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 204, 0, 0.3);
+  border-radius: 6px;
+  padding: 0.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+}
 
-    state.players.forEach((name, idx) => {
-      const item = document.createElement("div");
-      item.className = "modal-player-score-item";
+.modal-player-name {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #ffffff;
+}
 
-      const label = document.createElement("span");
-      label.className = "modal-player-name";
-      label.textContent = name;
+.modal-player-btns {
+  display: flex;
+  gap: 0.4rem;
+}
 
-      const btnRow = document.createElement("div");
-      btnRow.className = "modal-player-btns";
+.btn-plus {
+  background: #15803d;
+  color: #ffffff;
+}
 
-      const plusBtn = document.createElement("button");
-      plusBtn.type = "button";
-      plusBtn.className = "btn btn-small btn-plus";
-      plusBtn.textContent = `+$${value}`;
-      plusBtn.setAttribute("aria-label", `Award $${value} to ${name}`);
-      plusBtn.addEventListener("click", () => {
-        state.scores[idx] = (state.scores[idx] || 0) + Number(value);
-        Jeopardy.app.commitChange();
-      });
+.btn-minus {
+  background: #b91c1c;
+  color: #ffffff;
+}
 
-      const minusBtn = document.createElement("button");
-      minusBtn.type = "button";
-      minusBtn.className = "btn btn-small btn-minus";
-      minusBtn.textContent = `-$${value}`;
-      minusBtn.setAttribute("aria-label", `Deduct $${value} from ${name}`);
-      minusBtn.addEventListener("click", () => {
-        state.scores[idx] = (state.scores[idx] || 0) - Number(value);
-        Jeopardy.app.commitChange();
-      });
+/* How to Play & Customization Guide */
+.guide-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  justify-content: center;
+}
 
-      btnRow.append(plusBtn, minusBtn);
-      item.append(label, btnRow);
-      grid.appendChild(item);
-    });
-  }
+.guide-panel {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 204, 0, 0.35);
+  border-radius: 8px;
+  padding: 1rem 1.25rem;
+}
 
-  /**
-   * Populates and displays the Tile Editor form inside the modal.
-   * @param {Object} clue - Clue data object.
-   */
-  function showEditView(clue) {
-    document.getElementById("modal-play-view").classList.add("hidden");
-    document.getElementById("modal-edit-form").classList.remove("hidden");
+.guide-list {
+  margin: 0;
+  padding-left: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  line-height: 1.5;
+  color: #ffffff;
+}
 
-    document.getElementById("edit-tile-value").value = clue.value || 200;
-    document.getElementById("edit-tile-topic").value = clue.topic || "";
-    document.getElementById("edit-tile-question").value = clue.question || "";
-    document.getElementById("edit-tile-answer").value = clue.answer || "";
-
-    pendingClueImage = clue.image || null;
-    pendingTileBgImage = clue.tileBg || null;
-    pendingTileBgColor = clue.tileBgColor || null;
-
-    document.getElementById("edit-tile-image").value = "";
-    document.getElementById("edit-tile-bg-image").value = "";
-    document.getElementById("edit-tile-bg-color").value = pendingTileBgColor || "#060ce9";
-
-    document.getElementById("btn-clear-tile-image").classList.toggle("hidden", !pendingClueImage);
-    document.getElementById("btn-clear-tile-bg-image").classList.toggle("hidden", !pendingTileBgImage);
-  }
-
-  /**
-   * Binds modal event listeners once on startup.
-   */
-  function init() {
-    document.getElementById("btn-close-modal").addEventListener("click", close);
-    document.getElementById("btn-cancel-tile-edit").addEventListener("click", close);
-
-    document.getElementById("clue-modal").addEventListener("click", (e) => {
-      if (e.target.id === "clue-modal") close();
-    });
-
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && !document.getElementById("clue-modal").classList.contains("hidden")) {
-        close();
-      }
-    });
-
-    // Reveal Answer marks tile played and persists
-    document.getElementById("btn-reveal-answer").addEventListener("click", () => {
-      if (activeCatIdx === null || activeClueIdx === null) return;
-      const state = Jeopardy.app.getState();
-      const clue = state.categories[activeCatIdx].clues[activeClueIdx];
-      clue.played = true;
-
-      document.getElementById("modal-answer-box").classList.remove("hidden");
-      const revealBtn = document.getElementById("btn-reveal-answer");
-      revealBtn.disabled = true;
-      revealBtn.textContent = "Answer Revealed";
-
-      Jeopardy.app.commitChange();
-    });
-
-    // Clue image upload
-    document.getElementById("edit-tile-image").addEventListener("change", async (e) => {
-      const file = e.target.files[0];
-      if (!file) return;
-      pendingClueImage = await Jeopardy.storage.fileToDataURL(file);
-      document.getElementById("btn-clear-tile-image").classList.remove("hidden");
-    });
-
-    document.getElementById("btn-clear-tile-image").addEventListener("click", () => {
-      pendingClueImage = null;
-      document.getElementById("edit-tile-image").value = "";
-      document.getElementById("btn-clear-tile-image").classList.add("hidden");
-    });
-
-    // Tile background color
-    document.getElementById("edit-tile-bg-color").addEventListener("input", (e) => {
-      pendingTileBgColor = e.target.value;
-    });
-
-    document.getElementById("btn-clear-tile-bg-color").addEventListener("click", () => {
-      pendingTileBgColor = null;
-      document.getElementById("edit-tile-bg-color").value = "#060ce9";
-    });
-
-    // Tile background image upload
-    document.getElementById("edit-tile-bg-image").addEventListener("change", async (e) => {
-      const file = e.target.files[0];
-      if (!file) return;
-      pendingTileBgImage = await Jeopardy.storage.fileToDataURL(file);
-      document.getElementById("btn-clear-tile-bg-image").classList.remove("hidden");
-    });
-
-    document.getElementById("btn-clear-tile-bg-image").addEventListener("click", () => {
-      pendingTileBgImage = null;
-      document.getElementById("edit-tile-bg-image").value = "";
-      document.getElementById("btn-clear-tile-bg-image").classList.add("hidden");
-    });
-
-    // Save tile edits
-    document.getElementById("modal-edit-form").addEventListener("submit", (e) => {
-      e.preventDefault();
-      if (activeCatIdx === null || activeClueIdx === null) return;
-
-      const state = Jeopardy.app.getState();
-      const clue = state.categories[activeCatIdx].clues[activeClueIdx];
-
-      clue.value = Math.max(0, parseInt(document.getElementById("edit-tile-value").value, 10) || 200);
-      clue.topic = document.getElementById("edit-tile-topic").value.trim();
-      clue.question = document.getElementById("edit-tile-question").value.trim();
-      clue.answer = document.getElementById("edit-tile-answer").value.trim();
-      clue.image = pendingClueImage;
-      clue.tileBg = pendingTileBgImage;
-      clue.tileBgColor = pendingTileBgColor;
-
-      Jeopardy.app.commitChange();
-      close();
-    });
-  }
-
-  return {
-    init,
-    open,
-    close
-  };
-})();
+.guide-list strong {
+  color: var(--gold, #ffcc00);
+}
