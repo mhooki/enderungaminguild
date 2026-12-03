@@ -13,8 +13,14 @@
   <div id="bg-layer" aria-hidden="true"></div>
 
   <header class="app-header">
+    <!-- 1. LOGO AREA GOES HERE (inside .header-brand) -->
     <div class="header-brand">
-      <img id="game-logo" class="game-logo hidden" alt="Game logo" />
+      <div class="logo-row">
+        <img id="game-logo" class="game-logo hidden" alt="Game logo" />
+        <label for="input-logo-image" class="logo-dropzone" id="logo-dropzone">
+          <span>Logo Area (Click or Drop)</span>
+        </label>
+      </div>
       <h1 id="game-title">My Jeopardy Game</h1>
     </div>
 
@@ -99,10 +105,11 @@
             <button type="button" id="btn-clear-tile-image" class="btn btn-small btn-danger hidden">Remove Clue Image</button>
           </div>
 
+          <!-- 2. TILE COLOR PICKER DEFAULT -->
           <div class="form-group">
             <label for="edit-tile-bg-color">Tile Background Color</label>
             <div class="color-input-row">
-              <input type="color" id="edit-tile-bg-color" value="#060ce9" />
+              <input type="color" id="edit-tile-bg-color" value="#7f1d1d" />
               <button type="button" id="btn-clear-tile-bg-color" class="btn btn-small">Default</button>
             </div>
           </div>
@@ -183,14 +190,15 @@
           </select>
         </div>
 
+        <!-- 3. BACKGROUND & ACCENT COLOR PICKER DEFAULTS -->
         <div class="form-row">
           <div class="form-group">
             <label for="input-bg-color">Background Color</label>
-            <input type="color" id="input-bg-color" value="#000033" />
+            <input type="color" id="input-bg-color" value="#0a0a0a" />
           </div>
           <div class="form-group">
             <label for="input-accent-color">Accent Color</label>
-            <input type="color" id="input-accent-color" value="#1a1aff" />
+            <input type="color" id="input-accent-color" value="#b91c1c" />
           </div>
         </div>
 
@@ -213,8 +221,6 @@
       </section>
 
       <!-- Section C: Persistence & Portability -->
-      <section class="drawer-section">
-       <!-- Section C: Persistence & Portability -->
       <section class="drawer-section">
         <h3>C. Persistence &amp; Cross-Device Sync</h3>
         <p class="helper-text">
