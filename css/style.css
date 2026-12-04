@@ -45,7 +45,6 @@ body {
   border: 0;
 }
 
-/* Header */
 .app-header {
   display: flex;
   flex-wrap: wrap;
@@ -89,6 +88,7 @@ body {
   text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.85);
   white-space: nowrap;
 }
+
 .header-controls {
   display: flex;
   flex-wrap: wrap;
@@ -116,7 +116,6 @@ body {
   height: 16px;
 }
 
-/* Buttons */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -187,7 +186,6 @@ textarea:focus-visible {
   padding: 0.15rem 0.45rem;
 }
 
-/* Main layout & Scoreboard */
 #main-content {
   max-width: 1400px;
   margin: 0 auto;
@@ -254,6 +252,11 @@ textarea:focus-visible {
   display: flex;
   justify-content: center;
   gap: 0.4rem;
+}
+
+.form-group input[type="color"]:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
 }
 
 .site-watermark {
