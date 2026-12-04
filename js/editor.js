@@ -1,9 +1,29 @@
 window.Jeopardy = window.Jeopardy || {};
 
-/**
- * Manages the slide-out Customization Panel (Board structure, Global theme, and JSON Import/Export).
- */
 Jeopardy.editor = (function () {
+  function syncCategoryBgControls(state) {
+    const selectEl = document.getElementById("select-cat-bg");
+    const clearBtn = document.getElementById("btn-clear-cat-bg-image");
+    if (!selectEl || !clearBtn) return;
+
+    const prevIndex = Math.min(
+      Math.max(parseInt(selectEl.value, 10) || 0, 0),
+      Math.max(state.categories.length - 1, 0)
+    );
+
+    selectEl.innerHTML = "";
+    state.categories.forEach((cat, idx) => {
+      const opt = document.createElement("option");
+      opt.value = String(idx);
+      opt.textContent = cat.title ? `Category ${idx + 1}: ${cat.title}` : `Category ${idx + 1}`;
+      selectEl.appendChild(opt);
+    });
+
+    selectEl.value = String(prevIndex);
+    const activeCat = state.categories[prevIndex];
+    clearBtn.classList.toggle("hidden", !(activeCat && activeCat.bgImage));
+  }
+
   /**
    * Synchronizes all drawer inputs and counters with the current state.
    */
@@ -20,6 +40,8 @@ Jeopardy.editor = (function () {
     document.getElementById("btn-add-cat").disabled = catCount >= 6;
     document.getElementById("btn-remove-clue").disabled = clueCount <= 1;
     document.getElementById("btn-add-clue").disabled = clueCount >= 5;
+
+    syncCategoryBgControls(state);
 
     document.getElementById("input-game-title").value = state.title || "";
     document.getElementById("select-font").value = theme.font || "Arial";
@@ -74,7 +96,7 @@ Jeopardy.editor = (function () {
         tileBgColor: null,
         played: false
       }));
-      state.categories.push({ title: "", clues });
+      state.categories.push({ title: "", bgImage: null, clues });
       Jeopardy.app.commitChange();
       syncUI();
     });
@@ -117,114 +139,28 @@ Jeopardy.editor = (function () {
       syncUI();
     });
 
-    // B. Global Appearance Controls
-    document.getElementById("input-game-title").addEventListener("input", (e) => {
-      Jeopardy.app.getState().title = e.target.value;
-      Jeopardy.app.commitChange();
+    // A. Per-Category Background Image
+    document.getElementById("select-cat-bg").addEventListener("change", () => {
+      syncCategoryBgControls(Jeopardy.app.getState());
     });
 
-    document.getElementById("select-font").addEventListener("change", (e) => {
-      Jeopardy.app.getState().theme.font = e.target.value;
-      Jeopardy.app.commitChange();
-    });
-
-    document.getElementById("select-gradient").addEventListener("change", (e) => {
-      Jeopardy.app.getState().theme.gradient = e.target.value;
-      Jeopardy.app.commitChange();
-    });
-
-    document.getElementById("input-bg-color").addEventListener("input", (e) => {
-      Jeopardy.app.getState().theme.background = e.target.value;
-      Jeopardy.app.commitChange();
-    });
-
-    document.getElementById("input-accent-color").addEventListener("input", (e) => {
-      Jeopardy.app.getState().theme.accent = e.target.value;
-      Jeopardy.app.commitChange();
-    });
-
-    document.getElementById("input-bg-image").addEventListener("change", async (e) => {
+    document.getElementById("input-cat-bg-image").addEventListener("change", async (e) => {
       const file = e.target.files[0];
       if (!file) return;
-      Jeopardy.app.getState().theme.backgroundImage = await Jeopardy.storage.fileToDataURL(file);
+      const idx = parseInt(document.getElementById("select-cat-bg").value, 10) || 0;
+      const state = Jeopardy.app.getState();
+      if (!state.categories[idx]) return;
+      state.categories[idx].bgImage = await Jeopardy.storage.fileToDataURL(file);
       Jeopardy.app.commitChange();
       syncUI();
     });
 
-    document.getElementById("btn-clear-bg-image").addEventListener("click", () => {
-      Jeopardy.app.getState().theme.backgroundImage = null;
-      document.getElementById("input-bg-image").value = "";
+    document.getElementById("btn-clear-cat-bg-image").addEventListener("click", () => {
+      const idx = parseInt(document.getElementById("select-cat-bg").value, 10) || 0;
+      const state = Jeopardy.app.getState();
+      if (!state.categories[idx]) return;
+      state.categories[idx].bgImage = null;
+      document.getElementById("input-cat-bg-image").value = "";
       Jeopardy.app.commitChange();
       syncUI();
     });
-
-    document.getElementById("input-bg-opacity").addEventListener("input", (e) => {
-      const val = parseInt(e.target.value, 10);
-      Jeopardy.app.getState().theme.backgroundOpacity = val;
-      document.getElementById("bg-opacity-val").textContent = String(val);
-      Jeopardy.app.commitChange();
-    });
-
-    document.getElementById("input-logo-image").addEventListener("change", async (e) => {
-      const file = e.target.files[0];
-      if (!file) return;
-      Jeopardy.app.getState().theme.logo = await Jeopardy.storage.fileToDataURL(file);
-      Jeopardy.app.commitChange();
-      syncUI();
-    });
-
-    document.getElementById("btn-clear-logo-image").addEventListener("click", () => {
-      Jeopardy.app.getState().theme.logo = null;
-      document.getElementById("input-logo-image").value = "";
-      Jeopardy.app.commitChange();
-      syncUI();
-    });
-
-    // C. Persistence & Portability
-    document.getElementById("btn-copy-sync-link").addEventListener("click", async () => {
-      const statusEl = document.getElementById("sync-status-msg");
-      const { url, strippedImages } = Jeopardy.storage.createShareableURL(Jeopardy.app.getState());
-
-      try {
-        await navigator.clipboard.writeText(url);
-        statusEl.textContent = strippedImages
-          ? "Link copied! (Note: Uploaded images are excluded from links—use Download Full Save File to transfer images.)"
-          : "Progress link copied! Open this URL on any device to resume your game.";
-      } catch (err) {
-        // Fallback if clipboard API is blocked on file://
-        window.prompt("Copy this cross-device progress link:", url);
-        statusEl.textContent = "Link ready to paste on another device.";
-      }
-    });
-    document.getElementById("btn-export-config").addEventListener("click", () => {
-      Jeopardy.storage.exportConfig(Jeopardy.app.getState());
-    });
-
-    document.getElementById("input-import-config").addEventListener("change", async (e) => {
-      const file = e.target.files[0];
-      if (!file) return;
-      try {
-        const imported = await Jeopardy.storage.importConfig(file);
-        Jeopardy.app.loadConfigObject(imported);
-        syncUI();
-      } catch (err) {
-        alert("Could not import config: " + err.message);
-      } finally {
-        e.target.value = "";
-      }
-    });
-
-    document.getElementById("btn-reset-empty").addEventListener("click", async () => {
-      if (!confirm("Reset the entire board and theme back to blank defaults?")) return;
-      Jeopardy.storage.clear();
-      await Jeopardy.app.resetToDefault();
-      syncUI();
-    });
-  }
-
-  return {
-    init,
-    syncUI,
-    toggleDrawer
-  };
-})();
