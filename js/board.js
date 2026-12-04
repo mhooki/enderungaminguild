@@ -1,20 +1,11 @@
 window.Jeopardy = window.Jeopardy || {};
 
-/**
- * Renders the Jeopardy grid, handles inline category renaming, and renders the player scoreboard.
- */
 Jeopardy.board = (function () {
-  /**
-   * Renders both the category/clue grid and the player scoreboard.
-   */
   function render() {
     renderGrid();
     renderScoreboard();
   }
 
-  /**
-   * Builds the categories and clue tiles grid inside #board-container.
-   */
   function renderGrid() {
     const state = Jeopardy.app.getState();
     const container = document.getElementById("board-container");
@@ -30,9 +21,12 @@ Jeopardy.board = (function () {
       col.className = "board-column";
       col.setAttribute("role", "rowgroup");
 
-      // Category Header
       const header = document.createElement("div");
       header.className = "category-header";
+      if (category.bgImage) {
+        header.classList.add("has-bg-image");
+        header.style.backgroundImage = `url("${category.bgImage}")`;
+      }
       header.setAttribute("role", "columnheader");
       header.setAttribute("tabindex", "0");
       header.setAttribute(
@@ -56,7 +50,6 @@ Jeopardy.board = (function () {
 
       col.appendChild(header);
 
-      // Clue Tiles
       category.clues.forEach((clue, clueIdx) => {
         const tile = document.createElement("button");
         tile.type = "button";
@@ -75,7 +68,6 @@ Jeopardy.board = (function () {
           `${displayTopic} for $${clue.value}${clue.played ? " (Played)" : ""}`
         );
 
-        // Optional custom per-tile topic label
         if (clue.topic) {
           const topicBadge = document.createElement("span");
           topicBadge.className = "clue-tile-topic";
@@ -87,7 +79,6 @@ Jeopardy.board = (function () {
         valSpan.textContent = `$${clue.value}`;
         tile.appendChild(valSpan);
 
-        // Subtle status badges in Edit Mode
         if (state.editMode) {
           const badges = document.createElement("span");
           badges.className = "clue-tile-badges";
@@ -121,11 +112,6 @@ Jeopardy.board = (function () {
     container.appendChild(grid);
   }
 
-  /**
-   * Replaces a category header's text with an inline input field that saves on blur or Enter.
-   * @param {HTMLElement} headerEl - Category header DOM element.
-   * @param {number} catIdx - Category index.
-   */
   function enableCategoryInlineEdit(headerEl, catIdx) {
     if (headerEl.querySelector("input")) return;
     const state = Jeopardy.app.getState();
@@ -164,9 +150,6 @@ Jeopardy.board = (function () {
     input.select();
   }
 
-  /**
-   * Renders the 4 editable player cards and live score displays.
-   */
   function renderScoreboard() {
     const state = Jeopardy.app.getState();
     const container = document.getElementById("players-container");
