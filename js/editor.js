@@ -43,8 +43,8 @@ Jeopardy.editor = (function () {
     document.getElementById("input-game-title").value = state.title || "";
     document.getElementById("select-font").value = theme.font || "Arial";
     document.getElementById("select-gradient").value = theme.gradient || "none";
-    document.getElementById("input-bg-color").value = theme.background || "#000033";
-    document.getElementById("input-accent-color").value = theme.accent || "#1a1aff";
+    document.getElementById("input-bg-color").value = "#0a0a0a";
+    document.getElementById("input-accent-color").value = theme.accent || "#b91c1c";
 
     const opacity = typeof theme.backgroundOpacity === "number" ? theme.backgroundOpacity : 100;
     document.getElementById("input-bg-opacity").value = String(opacity);
@@ -164,11 +164,6 @@ Jeopardy.editor = (function () {
 
     document.getElementById("select-gradient").addEventListener("change", (e) => {
       Jeopardy.app.getState().theme.gradient = e.target.value;
-      Jeopardy.app.commitChange();
-    });
-
-    document.getElementById("input-bg-color").addEventListener("input", (e) => {
-      Jeopardy.app.getState().theme.background = e.target.value;
       Jeopardy.app.commitChange();
     });
 
