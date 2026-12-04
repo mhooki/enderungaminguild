@@ -24,9 +24,6 @@ Jeopardy.editor = (function () {
     clearBtn.classList.toggle("hidden", !(activeCat && activeCat.bgImage));
   }
 
-  /**
-   * Synchronizes all drawer inputs and counters with the current state.
-   */
   function syncUI() {
     const state = Jeopardy.app.getState();
     const theme = state.theme;
@@ -57,10 +54,6 @@ Jeopardy.editor = (function () {
     document.getElementById("btn-clear-logo-image").classList.toggle("hidden", !theme.logo);
   }
 
-  /**
-   * Toggles the customization drawer open or closed.
-   * @param {boolean} [forceState] - Optional explicit open state.
-   */
   function toggleDrawer(forceState) {
     const drawer = document.getElementById("customizer-drawer");
     const toggleBtn = document.getElementById("btn-toggle-drawer");
@@ -74,14 +67,10 @@ Jeopardy.editor = (function () {
     }
   }
 
-  /**
-   * Binds all customization drawer controls and persistence buttons.
-   */
   function init() {
     document.getElementById("btn-toggle-drawer").addEventListener("click", () => toggleDrawer());
     document.getElementById("btn-close-drawer").addEventListener("click", () => toggleDrawer(false));
 
-    // A. Add / Remove Categories (1-6)
     document.getElementById("btn-add-cat").addEventListener("click", () => {
       const state = Jeopardy.app.getState();
       if (state.categories.length >= 6) return;
@@ -109,7 +98,6 @@ Jeopardy.editor = (function () {
       syncUI();
     });
 
-    // A. Add / Remove Clues per Category (1-5)
     document.getElementById("btn-add-clue").addEventListener("click", () => {
       const state = Jeopardy.app.getState();
       const currentRows = state.categories[0].clues.length;
@@ -139,7 +127,6 @@ Jeopardy.editor = (function () {
       syncUI();
     });
 
-    // A. Per-Category Background Image
     document.getElementById("select-cat-bg").addEventListener("change", () => {
       syncCategoryBgControls(Jeopardy.app.getState());
     });
@@ -164,3 +151,113 @@ Jeopardy.editor = (function () {
       Jeopardy.app.commitChange();
       syncUI();
     });
+
+    document.getElementById("input-game-title").addEventListener("input", (e) => {
+      Jeopardy.app.getState().title = e.target.value;
+      Jeopardy.app.commitChange();
+    });
+
+    document.getElementById("select-font").addEventListener("change", (e) => {
+      Jeopardy.app.getState().theme.font = e.target.value;
+      Jeopardy.app.commitChange();
+    });
+
+    document.getElementById("select-gradient").addEventListener("change", (e) => {
+      Jeopardy.app.getState().theme.gradient = e.target.value;
+      Jeopardy.app.commitChange();
+    });
+
+    document.getElementById("input-bg-color").addEventListener("input", (e) => {
+      Jeopardy.app.getState().theme.background = e.target.value;
+      Jeopardy.app.commitChange();
+    });
+
+    document.getElementById("input-accent-color").addEventListener("input", (e) => {
+      Jeopardy.app.getState().theme.accent = e.target.value;
+      Jeopardy.app.commitChange();
+    });
+
+    document.getElementById("input-bg-image").addEventListener("change", async (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      Jeopardy.app.getState().theme.backgroundImage = await Jeopardy.storage.fileToDataURL(file);
+      Jeopardy.app.commitChange();
+      syncUI();
+    });
+
+    document.getElementById("btn-clear-bg-image").addEventListener("click", () => {
+      Jeopardy.app.getState().theme.backgroundImage = null;
+      document.getElementById("input-bg-image").value = "";
+      Jeopardy.app.commitChange();
+      syncUI();
+    });
+
+    document.getElementById("input-bg-opacity").addEventListener("input", (e) => {
+      const val = parseInt(e.target.value, 10);
+      Jeopardy.app.getState().theme.backgroundOpacity = val;
+      document.getElementById("bg-opacity-val").textContent = String(val);
+      Jeopardy.app.commitChange();
+    });
+
+    document.getElementById("input-logo-image").addEventListener("change", async (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      Jeopardy.app.getState().theme.logo = await Jeopardy.storage.fileToDataURL(file);
+      Jeopardy.app.commitChange();
+      syncUI();
+    });
+
+    document.getElementById("btn-clear-logo-image").addEventListener("click", () => {
+      Jeopardy.app.getState().theme.logo = null;
+      document.getElementById("input-logo-image").value = "";
+      Jeopardy.app.commitChange();
+      syncUI();
+    });
+
+    document.getElementById("btn-copy-sync-link").addEventListener("click", async () => {
+      const statusEl = document.getElementById("sync-status-msg");
+      const { url, strippedImages } = Jeopardy.storage.createShareableURL(Jeopardy.app.getState());
+
+      try {
+        await navigator.clipboard.writeText(url);
+        statusEl.textContent = strippedImages
+          ? "Link copied! (Note: Uploaded images are excluded from links—use Download Full Save File to transfer images.)"
+          : "Progress link copied! Open this URL on any device to resume your game.";
+      } catch (err) {
+        window.prompt("Copy this cross-device progress link:", url);
+        statusEl.textContent = "Link ready to paste on another device.";
+      }
+    });
+
+    document.getElementById("btn-export-config").addEventListener("click", () => {
+      Jeopardy.storage.exportConfig(Jeopardy.app.getState());
+    });
+
+    document.getElementById("input-import-config").addEventListener("change", async (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      try {
+        const imported = await Jeopardy.storage.importConfig(file);
+        Jeopardy.app.loadConfigObject(imported);
+        syncUI();
+      } catch (err) {
+        alert("Could not import config: " + err.message);
+      } finally {
+        e.target.value = "";
+      }
+    });
+
+    document.getElementById("btn-reset-empty").addEventListener("click", async () => {
+      if (!confirm("Reset the entire board and theme back to blank defaults?")) return;
+      Jeopardy.storage.clear();
+      await Jeopardy.app.resetToDefault();
+      syncUI();
+    });
+  }
+
+  return {
+    init,
+    syncUI,
+    toggleDrawer
+  };
+})();
