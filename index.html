@@ -43,7 +43,6 @@
     </section>
   </main>
 
-  <!-- Clue & Tile Editor Modal -->
   <div id="clue-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-category-label">
     <div class="modal-card">
       <header class="modal-header">
@@ -51,7 +50,6 @@
         <button type="button" id="btn-close-modal" class="btn-icon" aria-label="Close modal">&times;</button>
       </header>
 
-      <!-- Play View -->
       <div id="modal-play-view" class="modal-body">
         <div id="modal-clue-media" class="modal-media hidden">
           <img id="modal-clue-image" alt="Clue visual" />
@@ -73,7 +71,6 @@
         </div>
       </div>
 
-      <!-- Edit View -->
       <form id="modal-edit-form" class="modal-body hidden">
         <div class="form-group">
           <label for="edit-tile-value">Point Value ($)</label>
@@ -125,7 +122,6 @@
     </div>
   </div>
 
-  <!-- How to Play & Customization Guide Modal -->
   <div id="guide-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="guide-modal-title">
     <div class="modal-card">
       <header class="modal-header">
@@ -164,7 +160,6 @@
     </div>
   </div>
 
-  <!-- Customization Drawer -->
   <aside id="customizer-drawer" class="drawer hidden" aria-label="Game Customization Panel">
     <div class="drawer-header">
       <h2>Game Customizer</h2>
@@ -172,7 +167,6 @@
     </div>
 
     <div class="drawer-content">
-      <!-- Section A: Board Structure -->
       <section class="drawer-section">
         <h3>A. Board Structure &amp; Content</h3>
         <p class="helper-text">Tip: Click any category header directly on the board to rename it. Toggle <strong>Edit Mode</strong> in the top bar to edit individual clue tiles.</p>
@@ -192,9 +186,17 @@
             <button type="button" id="btn-add-clue" class="btn btn-small" aria-label="Add clue row">+ Row</button>
           </div>
         </div>
+
+        <div class="form-group">
+          <label for="select-cat-bg">Category Background Image</label>
+          <select id="select-cat-bg" aria-label="Select category for background image"></select>
+          <input type="file" id="input-cat-bg-image" accept="image/*" />
+          <button type="button" id="btn-clear-cat-bg-image" class="btn btn-small btn-danger hidden">
+            Remove Category Image
+          </button>
+        </div>
       </section>
 
-      <!-- Section B: Global Appearance -->
       <section class="drawer-section">
         <h3>B. Global Appearance</h3>
 
@@ -254,7 +256,6 @@
         </div>
       </section>
 
-      <!-- Section C: Persistence & Portability -->
       <section class="drawer-section">
         <h3>C. Persistence &amp; Cross-Device Sync</h3>
         <p class="helper-text">
