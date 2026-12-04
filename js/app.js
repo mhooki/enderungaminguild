@@ -6,6 +6,7 @@ Jeopardy.app = (function () {
   function getFallbackDefaultConfig() {
     const categories = Array.from({ length: 6 }, () => ({
       title: "",
+      bgImage: null,
       clues: [200, 400, 600, 800, 1000].map((value) => ({
         question: "",
         answer: "",
@@ -32,7 +33,6 @@ Jeopardy.app = (function () {
     };
   }
 
-
   async function fetchDefaultConfig() {
     try {
       const response = await fetch("data/default-config.json");
@@ -43,7 +43,6 @@ Jeopardy.app = (function () {
       return getFallbackDefaultConfig();
     }
   }
-
 
   function normalizeState(config) {
     const players = Array.isArray(config.players) && config.players.length === 4
@@ -56,6 +55,7 @@ Jeopardy.app = (function () {
 
     const categories = (config.categories || []).map((cat) => ({
       title: cat.title || "",
+      bgImage: cat.bgImage || null,
       clues: (cat.clues || []).map((clue, idx) => ({
         topic: clue.topic || "",
         question: clue.question || "",
@@ -91,19 +91,16 @@ Jeopardy.app = (function () {
     return state;
   }
 
- 
   function commitChange() {
     Jeopardy.storage.save(state);
     Jeopardy.theme.apply(state);
     Jeopardy.board.render();
   }
 
-
   function loadConfigObject(configObj) {
     state = normalizeState(configObj);
     commitChange();
   }
-
 
   async function resetToDefault() {
     const defaults = await fetchDefaultConfig();
@@ -219,3 +216,4 @@ Jeopardy.app = (function () {
     resetToDefault
   };
 })();
+```[cite: 1]
