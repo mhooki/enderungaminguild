@@ -1,16 +1,8 @@
 window.Jeopardy = window.Jeopardy || {};
 
-/**
- * Handles persistence to localStorage, cross-device URL hash encoding,
- * JSON save/load with live progress, and image-to-base64 conversion.
- */
 Jeopardy.storage = (function () {
   const STORAGE_KEY = "custom_jeopardy_state_v1";
 
-  /**
-   * Saves the full game state object to localStorage.
-   * @param {Object} state - Current application state.
-   */
   function save(state) {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
@@ -20,10 +12,6 @@ Jeopardy.storage = (function () {
     }
   }
 
-  /**
-   * Loads saved state from localStorage if present.
-   * @returns {Object|null} Parsed state object or null if none exists.
-   */
   function load() {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
@@ -34,21 +22,10 @@ Jeopardy.storage = (function () {
     }
   }
 
-  /**
-   * Clears saved state from localStorage.
-   */
   function clear() {
     localStorage.removeItem(STORAGE_KEY);
   }
 
-  /**
-   * Builds a clean serializable snapshot of the game, optionally including images and live progress.
-   * @param {Object} state - Current application state.
-   * @param {Object} [options] - Export options.
-   * @param {boolean} [options.includeImages=true] - Whether to include base64 image data.
-   * @param {boolean} [options.includeProgress=true] - Whether to include scores and played flags.
-   * @returns {Object} Clean configuration/save object.
-   */
   function buildSnapshot(state, { includeImages = true, includeProgress = true } = {}) {
     return {
       title: state.title,
@@ -61,6 +38,7 @@ Jeopardy.storage = (function () {
       },
       categories: state.categories.map((cat) => ({
         title: cat.title,
+        bgImage: includeImages ? (cat.bgImage || null) : null,
         clues: cat.clues.map((clue) => ({
           topic: clue.topic || "",
           question: clue.question || "",
@@ -75,10 +53,6 @@ Jeopardy.storage = (function () {
     };
   }
 
-  /**
-   * Downloads the full game state and live progress as jeopardy-save.json.
-   * @param {Object} state - Current application state.
-   */
   function exportConfig(state) {
     const snapshot = buildSnapshot(state, { includeImages: true, includeProgress: true });
     const blob = new Blob([JSON.stringify(snapshot, null, 2)], { type: "application/json" });
@@ -92,23 +66,16 @@ Jeopardy.storage = (function () {
     URL.revokeObjectURL(url);
   }
 
-  /**
-   * Encodes game state and live progress into a shareable cross-device URL.
-   * Strips base64 images so the URL stays compact and works across browsers.
-   * @param {Object} state - Current application state.
-   * @returns {{ url: string, strippedImages: boolean }} Shareable URL and image warning flag.
-   */
   function createShareableURL(state) {
     const hasImages = Boolean(
       state.theme.logo ||
       state.theme.backgroundImage ||
-      state.categories.some((c) => c.clues.some((cl) => cl.image || cl.tileBg))
+      state.categories.some((c) => c.bgImage || c.clues.some((cl) => cl.image || cl.tileBg))
     );
 
     const snapshot = buildSnapshot(state, { includeImages: false, includeProgress: true });
     const json = JSON.stringify(snapshot);
 
-    // UTF-8 safe base64 encoding
     const bytes = new TextEncoder().encode(json);
     let binary = "";
     bytes.forEach((b) => {
@@ -123,10 +90,6 @@ Jeopardy.storage = (function () {
     };
   }
 
-  /**
-   * Checks window.location.hash for a cross-device save payload and decodes it.
-   * @returns {Object|null} Decoded state object or null if no valid hash is present.
-   */
   function loadFromURLHash() {
     try {
       const hash = window.location.hash;
@@ -151,11 +114,6 @@ Jeopardy.storage = (function () {
     }
   }
 
-  /**
-   * Reads an uploaded JSON file and parses it into a config/save object.
-   * @param {File} file - Uploaded JSON file.
-   * @returns {Promise<Object>} Parsed configuration object.
-   */
   function importConfig(file) {
     return new Promise((resolve, reject) => {
       const reader = new FileReader();
@@ -175,11 +133,6 @@ Jeopardy.storage = (function () {
     });
   }
 
-  /**
-   * Converts an image File into a base64 Data URL.
-   * @param {File} file - Image file selected by user.
-   * @returns {Promise<string>} Base64 data URL string.
-   */
   function fileToDataURL(file) {
     return new Promise((resolve, reject) => {
       const reader = new FileReader();
