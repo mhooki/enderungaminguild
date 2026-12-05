@@ -1,1 +1,1 @@
-lol ur gay
+Enderun Gaming Guild - Customizable Jeopardy Game
